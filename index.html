@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم — النص والثنائي: الحروف والأرقام الثنائية وأكواد يونيكود</title>
+<meta name="description" content="اكتب أي كلام عربي أو إنجليزي وشوف كل حرف بالثنائي وكود يونيكود بتاعه، ونفس الكلام جاهز كنص برمجي في عشر لغات، وارجع من الثنائي للنص.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root {
+    --bg: #0f1419;
+    --card: #171f27;
+    --line: #263341;
+    --ink: #e8eef4;
+    --dim: #93a4b5;
+    --accent: #4fb3a8;
+    --accent-2: #e0a458;
+    --bad: #e2685f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    line-height: 1.7;
+  }
+  header {
+    padding: 28px 18px 10px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  h1 { margin: 0 0 6px; font-size: 26px; }
+  h1 span { color: var(--accent); }
+  .sub { color: var(--dim); font-size: 15px; margin: 0; max-width: 760px; }
+  main { max-width: 1000px; margin: 0 auto; padding: 10px 18px 60px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    margin: 18px 0;
+  }
+  .card h2 { margin: 0 0 4px; font-size: 19px; }
+  .card p.hint { margin: 0 0 12px; color: var(--dim); font-size: 14px; }
+  textarea, select, button {
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    background: #101820;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  textarea { width: 100%; resize: vertical; min-height: 78px; }
+  textarea:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .ltr { direction: ltr; unicode-bidi: isolate; font-family: "Cascadia Mono", Consolas, "Courier New", monospace; }
+  pre {
+    background: #101820;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+    margin: 0;
+    overflow-x: auto;
+    direction: ltr;
+    text-align: left;
+    font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+    font-size: 14px;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
+  .row label { color: var(--dim); font-size: 14px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+  .stat {
+    background: #101820;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+  .stat b { color: var(--accent-2); }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 7px 6px; text-align: right; }
+  th { color: var(--dim); font-weight: 600; font-size: 13px; }
+  td.glyph { font-size: 20px; text-align: center; width: 56px; }
+  .msg { min-height: 22px; font-size: 14px; margin-top: 10px; }
+  .msg.bad { color: var(--bad); }
+  .msg.good { color: var(--accent); }
+  button {
+    cursor: pointer;
+    background: #1d2a35;
+    border-color: var(--line);
+  }
+  button:hover { border-color: var(--accent); }
+  .grid2 { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+  footer { max-width: 1000px; margin: 0 auto; padding: 0 18px 40px; color: var(--dim); font-size: 13px; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>— النص والثنائي</span></h1>
+  <p class="sub">اكتب أي كلام، عربي أو إنجليزي أو رموز، وشوف كل حرف بيتحول لثنائي إزاي، وكود يونيكود بتاعه إيه، ونفس الكلام جاهز كنص في عشر لغات برمجة. وفيه الطريق العكسي: من الثنائي للنص.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>١. النص إلى ثنائي</h2>
+    <p class="hint">الثنائي هنا هو بايتات الترميز UTF-8، وده اللي بيتخزن فعلاً في الملفات والمواقع. الحرف العربي بياخد بايتين، والحرف الإنجليزي بايت واحد.</p>
+    <textarea id="text" spellcheck="false">عامر 2026</textarea>
+    <div class="stats">
+      <span class="stat">الحروف: <b><span class="ltr" id="charCount">0</span></b></span>
+      <span class="stat">البايتات: <b><span class="ltr" id="byteCount">0</span></b></span>
+      <span class="stat">البتات: <b><span class="ltr" id="bitCount">0</span></b></span>
+    </div>
+    <div class="row" style="margin-top:14px"><label for="binOut">الثنائي</label></div>
+    <pre id="binOut"></pre>
+    <div class="row" style="margin-top:14px"><label for="hexOut">بالهكس</label></div>
+    <pre id="hexOut"></pre>
+    <div class="row">
+      <button type="button" id="copyBin">انسخ الثنائي</button>
+      <button type="button" id="copyHex">انسخ الهكس</button>
+    </div>
+    <div class="msg" id="copyMsg"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. كل حرف وكود يونيكود بتاعه</h2>
+    <p class="hint">كود يونيكود هو رقم الحرف في الجدول العالمي، والثنائي بتاعه هنا هو رقم الحرف نفسه، مش بايتات الترميز. الفرق بينهم هو أهم حاجة في الدرس.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>الحرف</th>
+          <th>يونيكود</th>
+          <th>بالعشري</th>
+          <th>ثنائي الرقم</th>
+          <th>بايتات UTF-8</th>
+          <th>ثنائي البايتات</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>٣. نفس الكلام جاهز للغات البرمجة</h2>
+    <p class="hint">النص اللي كتبته فوق، متحوّل لنص برمجي سليم: علامات التنصيص والشرطة المائلة بيتعملهم escaping، والحروف اللي مش في جدول الأسكي بتتكتب بأكواد يونيكود بالطريقة اللي كل لغة بتفهمها.</p>
+    <div class="row">
+      <label for="lang">اللغة</label>
+      <select id="lang"></select>
+      <button type="button" id="copyLit">انسخ النص البرمجي</button>
+    </div>
+    <pre id="litOut"></pre>
+    <div class="msg" id="litMsg"></div>
+  </section>
+
+  <section class="card">
+    <h2>٤. من الثنائي إلى النص</h2>
+    <p class="hint">الصق ثنائي، كل بايت ٨ بتات، وفيه مسافات أو من غيرها. أو اكتب أرقام الحروف نفسها زي <span class="ltr">U+0645</span> أو بالعشري.</p>
+    <div class="row">
+      <label for="mode">نوع المدخل</label>
+      <select id="mode">
+        <option value="bytes">ثنائي (بايتات ٨ بت)</option>
+        <option value="points">أرقام الحروف (U+ أو عشري)</option>
+      </select>
+    </div>
+    <textarea id="decIn" spellcheck="false"></textarea>
+    <div class="row"><label for="decOut">الناتج</label></div>
+    <pre id="decOut"></pre>
+    <div class="stats">
+      <span class="stat">الحروف: <b><span class="ltr" id="decChars">0</span></b></span>
+      <span class="stat">البايتات: <b><span class="ltr" id="decBytes">0</span></b></span>
+    </div>
+    <div class="msg" id="decMsg"></div>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام على الصفحة بتيجي من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه. مشروع من <b>عامر كريم</b> — <span class="ltr">MIT</span>.
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  var textInput = document.getElementById('text');
+  var binOut = document.getElementById('binOut');
+  var hexOut = document.getElementById('hexOut');
+  var tableBody = document.getElementById('tableBody');
+  var charCount = document.getElementById('charCount');
+  var byteCount = document.getElementById('byteCount');
+  var bitCount = document.getElementById('bitCount');
+  var langSelect = document.getElementById('lang');
+  var litOut = document.getElementById('litOut');
+  var litMsg = document.getElementById('litMsg');
+  var copyMsg = document.getElementById('copyMsg');
+  var decIn = document.getElementById('decIn');
+  var decOut = document.getElementById('decOut');
+  var decMsg = document.getElementById('decMsg');
+  var decChars = document.getElementById('decChars');
+  var decBytes = document.getElementById('decBytes');
+  var mode = document.getElementById('mode');
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function fillTable(rows) {
+    tableBody.textContent = '';
+    rows.forEach(function (row) {
+      var tr = document.createElement('tr');
+      tr.appendChild(el('td', 'glyph', row.char));
+      tr.appendChild(el('td', 'ltr', row.hex));
+      tr.appendChild(el('td', 'ltr', String(row.decimal)));
+      tr.appendChild(el('td', 'ltr', row.binary));
+      tr.appendChild(el('td', 'ltr', row.utf8Hex));
+      tr.appendChild(el('td', 'ltr', row.utf8Binary));
+      tableBody.appendChild(tr);
+    });
+  }
+
+  function renderText() {
+    var text = textInput.value;
+    var rows = BinaryText.codePoints(text);
+    var bytes = BinaryText.textToBytes(text);
+    binOut.textContent = BinaryText.textToBinary(text);
+    hexOut.textContent = BinaryText.bytesToHex(bytes);
+    charCount.textContent = String(rows.length);
+    byteCount.textContent = String(bytes.length);
+    bitCount.textContent = String(bytes.length * 8);
+    fillTable(rows);
+  }
+
+  function renderLiteral() {
+    var lang = langSelect.value;
+    try {
+      litOut.textContent = BinaryText.escapeText(textInput.value, lang);
+      litMsg.textContent = '';
+      litMsg.className = 'msg';
+    } catch (err) {
+      litOut.textContent = '';
+      litMsg.textContent = err.message;
+      litMsg.className = 'msg bad';
+    }
+  }
+
+  function renderDecode() {
+    var value = decIn.value;
+    try {
+      if (mode.value === 'points') {
+        var decoded = BinaryText.decodeCodePoints(value);
+        decOut.textContent = decoded;
+        decChars.textContent = String(BinaryText.codePoints(decoded).length);
+        decBytes.textContent = String(BinaryText.textToBytes(decoded).length);
+      } else {
+        var result = BinaryText.binaryToText(value);
+        decOut.textContent = result.text;
+        decChars.textContent = String(result.charCount);
+        decBytes.textContent = String(result.byteCount);
+      }
+      decMsg.textContent = 'تمام، ده النص اللي الثنائي بيمثله.';
+      decMsg.className = 'msg good';
+    } catch (err) {
+      decOut.textContent = '';
+      decChars.textContent = '0';
+      decBytes.textContent = '0';
+      decMsg.textContent = err.message;
+      decMsg.className = 'msg bad';
+    }
+  }
+
+  function copy(text, target) {
+    if (!text) {
+      target.textContent = 'مفيش حاجة تتنسخ لسه.';
+      target.className = 'msg bad';
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        target.textContent = 'اتنسخ.';
+        target.className = 'msg good';
+      }, function () {
+        target.textContent = 'المتصفح رفض النسخ، حدد النص وانسخه بإيدك.';
+        target.className = 'msg bad';
+      });
+    } else {
+      target.textContent = 'المتصفح مش بيدعم النسخ التلقائي، حدد النص وانسخه بإيدك.';
+      target.className = 'msg bad';
+    }
+  }
+
+  BinaryText.languages().forEach(function (item) {
+    var option = document.createElement('option');
+    option.value = item.key;
+    option.textContent = item.label;
+    langSelect.appendChild(option);
+  });
+  langSelect.value = 'javascript';
+
+  textInput.addEventListener('input', function () {
+    renderText();
+    renderLiteral();
+  });
+  langSelect.addEventListener('change', renderLiteral);
+  mode.addEventListener('change', renderDecode);
+  decIn.addEventListener('input', renderDecode);
+  document.getElementById('copyBin').addEventListener('click', function () {
+    copy(binOut.textContent, copyMsg);
+  });
+  document.getElementById('copyHex').addEventListener('click', function () {
+    copy(hexOut.textContent, copyMsg);
+  });
+  document.getElementById('copyLit').addEventListener('click', function () {
+    copy(litOut.textContent, litMsg);
+  });
+
+  decIn.value = BinaryText.textToBinary('عامر');
+  renderText();
+  renderLiteral();
+  renderDecode();
+})();
+</script>
+</body>
+</html>
