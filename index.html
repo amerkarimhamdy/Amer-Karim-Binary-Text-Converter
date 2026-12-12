@@ -262,7 +262,9 @@
         decChars.textContent = String(result.charCount);
         decBytes.textContent = String(result.byteCount);
       }
-      decMsg.textContent = 'تمام، ده النص اللي الثنائي بيمثله.';
+      decMsg.textContent = mode.value === 'points'
+        ? 'تمام، دي الحروف اللي الأرقام دي بتطلعها.'
+        : 'تمام، ده النص اللي الثنائي بيمثله.';
       decMsg.className = 'msg good';
     } catch (err) {
       decOut.textContent = '';
