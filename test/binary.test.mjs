@@ -58,18 +58,18 @@ test('two bytes of binary give two letters back', () => {
 });
 
 test('the decoder refuses what is not binary, and says why', () => {
-  assert.throws(() => bt.binaryToBytes('0100002'), /not a binary digit/);
-  assert.throws(() => bt.binaryToBytes('0100000'), /not a whole number of 8 bit bytes/);
+  assert.throws(() => bt.binaryToBytes('0100002'), /مش رقم ثنائي/);
+  assert.throws(() => bt.binaryToBytes('0100000'), /مش عدد صحيح من بايتات 8 بت/);
   assert.deepEqual(bt.binaryToBytes(''), []);
   assert.equal(bt.binaryToText('').text, '');
 });
 
 test('the decoder refuses binary that is not valid UTF-8', () => {
-  assert.throws(() => bt.binaryToText('11011001'), /cut short/);
-  assert.throws(() => bt.binaryToText('11000000 10000001'), /cannot start a UTF-8 character/);
-  assert.throws(() => bt.binaryToText('11011001 01000001'), /not a UTF-8 continuation byte/);
-  assert.throws(() => bt.binaryToText('11101101 10100000 10000000'), /surrogate/);
-  assert.throws(() => bt.binaryToText('11110000 10011111'), /cut short/);
+  assert.throws(() => bt.binaryToText('11011001'), /ناقص/);
+  assert.throws(() => bt.binaryToText('11000000 10000001'), /مينفعش يبدأ حرف UTF-8/);
+  assert.throws(() => bt.binaryToText('11011001 01000001'), /مش بايت تكملة/);
+  assert.throws(() => bt.binaryToText('11101101 10100000 10000000'), /وحدة بديلة/);
+  assert.throws(() => bt.binaryToText('11110000 10011111'), /ناقص/);
 });
 
 test('code points typed as U+ or decimal give the text back', () => {
@@ -77,10 +77,10 @@ test('code points typed as U+ or decimal give the text back', () => {
   assert.equal(bt.decodeCodePoints('1605 1585'), 'مر');
   assert.equal(bt.decodeCodePoints('U+1F600'), '😀');
   assert.equal(bt.decodeCodePoints('0x645, 0x631'), 'مر');
-  assert.throws(() => bt.decodeCodePoints('U+D800'), /surrogate/);
-  assert.throws(() => bt.decodeCodePoints('1114112'), /past the last code point/);
-  assert.throws(() => bt.decodeCodePoints('U+'), /no digits/);
-  assert.throws(() => bt.decodeCodePoints('zz'), /not a code point/);
+  assert.throws(() => bt.decodeCodePoints('U+D800'), /وحدة بديلة/);
+  assert.throws(() => bt.decodeCodePoints('1114112'), /بعد آخر كود/);
+  assert.throws(() => bt.decodeCodePoints('U+'), /مفيهوش أرقام/);
+  assert.throws(() => bt.decodeCodePoints('zz'), /مش كود حرف/);
 });
 
 test('an Arabic string literal escapes to the form JavaScript reads', () => {
@@ -112,7 +112,7 @@ test('every language in the list produces a literal, and an unknown one is refus
   assert.equal(all.python.label, 'Python');
   assert.equal(all.cpp.label, 'C++');
   assert.equal(bt.languages().length, 10);
-  assert.throws(() => bt.escapeText('x', 'cobol'), /Unknown language/);
+  assert.throws(() => bt.escapeText('x', 'cobol'), /لغة غير معروفة/);
 });
 
 test('the library defines its global in a bare context with no module object', () => {
