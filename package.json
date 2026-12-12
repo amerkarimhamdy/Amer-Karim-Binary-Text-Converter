@@ -1,0 +1,19 @@
+{
+  "name": "amer-karim-binary-text-converter",
+  "version": "1.0.0",
+  "description": "Text to binary, the Unicode code point of every character, the same text as a string literal in ten programming languages, and the way back - an Arabic study tool by Amer Karim",
+  "main": "lib.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "binary",
+    "unicode",
+    "utf-8",
+    "code point",
+    "arabic",
+    "thanawiya"
+  ],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
