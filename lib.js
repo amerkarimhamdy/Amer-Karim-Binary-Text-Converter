@@ -53,7 +53,7 @@
 
   function assertString(value, name) {
     if (typeof value !== 'string') {
-      throw new TypeError((name || 'value') + ' must be a string');
+      throw new TypeError((name || 'value') + ' لازم يكون نص');
     }
   }
 
@@ -88,13 +88,13 @@
       if (c >= 0xd800 && c <= 0xdbff) {
         var next = text.charCodeAt(i + 1);
         if (!(next >= 0xdc00 && next <= 0xdfff)) {
-          throw new Error('Unpaired high surrogate at character ' + i);
+          throw new Error('وحدة بديلة عالية من غير زوج عند الحرف ' + i);
         }
         var cp = 0x10000 + ((c - 0xd800) << 10) + (next - 0xdc00);
         pushFour(out, cp);
         i++;
       } else if (c >= 0xdc00 && c <= 0xdfff) {
-        throw new Error('Unpaired low surrogate at character ' + i);
+        throw new Error('وحدة بديلة منخفضة من غير زوج عند الحرف ' + i);
       } else if (c < 0x80) {
         out.push(c);
       } else if (c < 0x800) {
@@ -107,13 +107,13 @@
   }
 
   function bytesToUtf8(bytes) {
-    if (!Array.isArray(bytes)) throw new TypeError('bytes must be an array');
+    if (!Array.isArray(bytes)) throw new TypeError('البايتات لازم تكون مصفوفة');
     var out = '';
     var i = 0;
     while (i < bytes.length) {
       var b = bytes[i];
       if (typeof b !== 'number' || b !== Math.floor(b) || b < 0 || b > 255) {
-        throw new Error('Byte ' + i + ' is not a whole number from 0 to 255');
+        throw new Error('البايت ' + i + ' مش عدد صحيح من 0 لـ 255');
       }
       var cp, need, min;
       if (b < 0x80) {
@@ -133,26 +133,26 @@
         need = 3;
         min = 0x10000;
       } else {
-        throw new Error('Byte ' + i + ' (' + b + ') cannot start a UTF-8 character');
+        throw new Error('البايت ' + i + ' (' + b + ') مينفعش يبدأ حرف UTF-8');
       }
       if (i + need > bytes.length - 1) {
-        throw new Error('The UTF-8 sequence starting at byte ' + i + ' is cut short');
+        throw new Error('تسلسل UTF-8 اللي بيبدأ عند البايت ' + i + ' ناقص');
       }
       for (var k = 1; k <= need; k++) {
         var cont = bytes[i + k];
         if (typeof cont !== 'number' || cont !== Math.floor(cont) || cont < 0x80 || cont > 0xbf) {
-          throw new Error('Byte ' + (i + k) + ' is not a UTF-8 continuation byte');
+          throw new Error('البايت ' + (i + k) + ' مش بايت تكملة في UTF-8');
         }
         cp = (cp << 6) | (cont & 0x3f);
       }
       if (cp < min) {
-        throw new Error('The UTF-8 sequence at byte ' + i + ' is overlong');
+        throw new Error('تسلسل UTF-8 عند البايت ' + i + ' أطول من اللازم');
       }
       if (cp > 0x10ffff) {
-        throw new Error('The UTF-8 sequence at byte ' + i + ' is past U+10FFFF');
+        throw new Error('تسلسل UTF-8 عند البايت ' + i + ' بعد آخر كود U+10FFFF');
       }
       if (cp >= 0xd800 && cp <= 0xdfff) {
-        throw new Error('The UTF-8 sequence at byte ' + i + ' encodes a surrogate');
+        throw new Error('تسلسل UTF-8 عند البايت ' + i + ' بيشفّر وحدة بديلة');
       }
       out += String.fromCodePoint(cp);
       i += need + 1;
@@ -187,11 +187,11 @@
   }
 
   function bytesToBinary(bytes, separator) {
-    if (!Array.isArray(bytes)) throw new TypeError('bytes must be an array');
+    if (!Array.isArray(bytes)) throw new TypeError('البايتات لازم تكون مصفوفة');
     var sep = separator === undefined ? ' ' : separator;
     return bytes.map(function (b) {
       if (typeof b !== 'number' || b !== Math.floor(b) || b < 0 || b > 255) {
-        throw new Error('Byte ' + b + ' is not a whole number from 0 to 255');
+        throw new Error('البايت ' + b + ' مش عدد صحيح من 0 لـ 255');
       }
       return bits8(b);
     }).join(sep);
@@ -202,7 +202,7 @@
   }
 
   function bytesToHex(bytes) {
-    if (!Array.isArray(bytes)) throw new TypeError('bytes must be an array');
+    if (!Array.isArray(bytes)) throw new TypeError('البايتات لازم تكون مصفوفة');
     return bytes.map(hex2).join(' ');
   }
 
@@ -212,11 +212,11 @@
     if (cleaned.length === 0) return [];
     var bad = cleaned.match(/[^01]/);
     if (bad) {
-      throw new Error('"' + bad[0] + '" is not a binary digit: use only 0 and 1');
+      throw new Error('«' + bad[0] + '» مش رقم ثنائي: استخدم 0 و1 بس');
     }
     if (cleaned.length % 8 !== 0) {
       throw new Error(
-        'That is ' + cleaned.length + ' bits, which is not a whole number of 8 bit bytes'
+        'ده ' + cleaned.length + ' بت، مش عدد صحيح من بايتات 8 بت'
       );
     }
     var out = [];
@@ -254,16 +254,16 @@
         token = token.slice(2);
         base = 16;
       }
-      if (token.length === 0) throw new Error('Entry ' + (i + 1) + ' has no digits');
+      if (token.length === 0) throw new Error('المدخل ' + (i + 1) + ' مفيهوش أرقام');
       if (!/^[0-9a-fA-F]+$/.test(token) || (base === 10 && !/^[0-9]+$/.test(token))) {
-        throw new Error('"' + raw + '" is not a code point in hexadecimal or decimal');
+        throw new Error('«' + raw + '» مش كود حرف بالهكس ولا بالعشري');
       }
       var cp = parseInt(token, base);
       if (cp < 0 || cp > 0x10ffff) {
-        throw new Error('"' + raw + '" is past the last code point U+10FFFF');
+        throw new Error('«' + raw + '» بعد آخر كود U+10FFFF');
       }
       if (cp >= 0xd800 && cp <= 0xdfff) {
-        throw new Error('"' + raw + '" is a surrogate, not a character of its own');
+        throw new Error('«' + raw + '» وحدة بديلة، مش حرف لوحده');
       }
       out += String.fromCodePoint(cp);
     }
@@ -303,7 +303,7 @@
     var quote = QUOTES[key];
     var style = STYLES[key];
     if (!quote) {
-      throw new Error('Unknown language "' + language + '": pick one of ' + Object.keys(QUOTES).join(', '));
+      throw new Error('لغة غير معروفة "' + language + '": اختار من ' + Object.keys(QUOTES).join(', '));
     }
     var body = '';
     var chars = Array.from(text);
