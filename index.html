@@ -53,6 +53,7 @@
     padding: 10px 12px;
   }
   textarea { width: 100%; resize: vertical; min-height: 78px; }
+  #decIn { direction: ltr; text-align: left; }
   textarea:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
   .ltr { direction: ltr; unicode-bidi: isolate; font-family: "Cascadia Mono", Consolas, "Courier New", monospace; }
   pre {
@@ -166,7 +167,7 @@
         <option value="points">أرقام الحروف (U+ أو عشري)</option>
       </select>
     </div>
-    <textarea id="decIn" spellcheck="false"></textarea>
+    <textarea id="decIn" spellcheck="false" dir="ltr"></textarea>
     <div class="row"><label for="decOut">الناتج</label></div>
     <pre id="decOut"></pre>
     <div class="stats">
