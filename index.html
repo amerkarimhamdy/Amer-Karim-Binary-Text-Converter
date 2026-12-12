@@ -8,128 +8,143 @@
 <meta name="author" content="Amer Karim">
 <style>
   :root {
-    --bg: #0f1419;
-    --card: #171f27;
-    --line: #263341;
-    --ink: #e8eef4;
-    --dim: #93a4b5;
-    --accent: #4fb3a8;
-    --accent-2: #e0a458;
-    --bad: #e2685f;
+    --ink: #4b3d57;
+    --dim: #8d7f99;
+    --pink: #c2648f;
+    --lilac: #9b7ad0;
+    --line: rgba(196, 160, 205, 0.32);
+    --glass: rgba(255, 255, 255, 0.62);
   }
   * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
   body {
     margin: 0;
-    background: var(--bg);
     color: var(--ink);
     font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
-    line-height: 1.7;
+    line-height: 1.75;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #fbe0ee 0%, rgba(251, 224, 238, 0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #e6dcfb 0%, rgba(230, 220, 251, 0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #e3f0fd 0%, rgba(227, 240, 253, 0) 65%),
+      linear-gradient(180deg, #fffafd 0%, #f8f3fe 52%, #f4f8ff 100%);
+    background-attachment: fixed;
   }
-  header {
-    padding: 28px 18px 10px;
-    max-width: 1000px;
-    margin: 0 auto;
+  header { max-width: 860px; margin: 0 auto; padding: 46px 20px 6px; text-align: center; }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
   }
-  h1 { margin: 0 0 6px; font-size: 26px; }
-  h1 span { color: var(--accent); }
-  .sub { color: var(--dim); font-size: 15px; margin: 0; max-width: 760px; }
-  main { max-width: 1000px; margin: 0 auto; padding: 10px 18px 60px; }
+  h1 span { color: var(--pink); }
+  .sub { margin: 0 auto; max-width: 620px; color: var(--dim); font-size: 14.5px; }
+  main { max-width: 860px; margin: 0 auto; padding: 8px 20px 40px; }
   .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 18px;
+    background: var(--glass);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 22px;
+    padding: 20px 22px;
     margin: 18px 0;
+    box-shadow: 0 12px 34px rgba(150, 116, 176, 0.13);
+    backdrop-filter: blur(14px) saturate(1.15);
+    -webkit-backdrop-filter: blur(14px) saturate(1.15);
   }
-  .card h2 { margin: 0 0 4px; font-size: 19px; }
-  .card p.hint { margin: 0 0 12px; color: var(--dim); font-size: 14px; }
-  textarea, select, button {
+  .card h2 { margin: 0 0 2px; font-size: 18px; font-weight: 600; }
+  .card p.hint { margin: 0 0 14px; color: var(--dim); font-size: 13.5px; }
+  textarea, select {
     font-family: inherit;
     font-size: 15px;
     color: var(--ink);
-    background: #101820;
+    background: rgba(255, 255, 255, 0.78);
     border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 10px 12px;
+    border-radius: 14px;
+    padding: 11px 13px;
   }
-  textarea { width: 100%; resize: vertical; min-height: 78px; }
+  textarea { width: 100%; resize: vertical; min-height: 76px; }
   #decIn { direction: ltr; text-align: left; }
-  textarea:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  textarea:focus, select:focus { outline: 2px solid rgba(194, 100, 143, 0.35); outline-offset: 1px; }
   .ltr { direction: ltr; unicode-bidi: isolate; font-family: "Cascadia Mono", Consolas, "Courier New", monospace; }
   pre {
-    background: #101820;
+    background: rgba(255, 255, 255, 0.72);
     border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 12px;
+    border-radius: 14px;
+    padding: 12px 14px;
     margin: 0;
     overflow-x: auto;
     direction: ltr;
     text-align: left;
+    color: #5d4b6b;
     font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
-    font-size: 14px;
+    font-size: 13.5px;
     white-space: pre-wrap;
     word-break: break-all;
   }
-  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
-  .row label { color: var(--dim); font-size: 14px; }
-  .stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
-  .stat {
-    background: #101820;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 6px 12px;
-    font-size: 14px;
-  }
-  .stat b { color: var(--accent-2); }
-  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
-  th, td { border-bottom: 1px solid var(--line); padding: 7px 6px; text-align: right; }
-  th { color: var(--dim); font-weight: 600; font-size: 13px; }
-  td.glyph { font-size: 20px; text-align: center; width: 56px; }
-  .msg { min-height: 22px; font-size: 14px; margin-top: 10px; }
-  .msg.bad { color: var(--bad); }
-  .msg.good { color: var(--accent); }
+  .stats { margin: 12px 0 0; color: var(--dim); font-size: 13.5px; }
+  .stats b { color: var(--pink); font-weight: 600; }
+  .stats .sep { margin: 0 8px; color: #d3c2da; }
+  .label { color: var(--dim); font-size: 13px; margin: 14px 0 6px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .row.end { justify-content: flex-end; }
   button {
+    font-family: inherit;
+    font-size: 14px;
+    color: #5b3f63;
     cursor: pointer;
-    background: #1d2a35;
-    border-color: var(--line);
+    padding: 9px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f7d3e3 0%, #e3d2f8 100%);
+    box-shadow: 0 6px 16px rgba(178, 132, 200, 0.22);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
   }
-  button:hover { border-color: var(--accent); }
-  .grid2 { display: grid; gap: 12px; grid-template-columns: 1fr; }
-  @media (min-width: 760px) { .grid2 { grid-template-columns: 1fr 1fr; } }
-  footer { max-width: 1000px; margin: 0 auto; padding: 0 18px 40px; color: var(--dim); font-size: 13px; }
-  footer a { color: var(--accent); }
+  button:hover { transform: translateY(-1px); box-shadow: 0 9px 20px rgba(178, 132, 200, 0.3); }
+  button.ghost { background: rgba(255, 255, 255, 0.75); box-shadow: none; border: 1px solid var(--line); color: var(--dim); }
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13.5px; }
+  th, td { border-bottom: 1px solid rgba(196, 160, 205, 0.22); padding: 8px 6px; text-align: right; }
+  th { color: var(--dim); font-weight: 600; font-size: 12.5px; }
+  td.glyph { font-size: 19px; text-align: center; width: 54px; }
+  .msg { min-height: 20px; font-size: 13.5px; margin-top: 10px; }
+  .msg.bad { color: #c2517a; }
+  .msg.good { color: #6f8f76; }
+  footer { max-width: 860px; margin: 0 auto; padding: 0 20px 44px; color: var(--dim); font-size: 12.5px; text-align: center; }
+  @media (max-width: 520px) {
+    header { padding-top: 32px; }
+    h1 { font-size: 22px; }
+    .card { padding: 16px; border-radius: 18px; }
+    th, td { padding: 7px 4px; font-size: 12.5px; }
+  }
 </style>
 </head>
 <body>
 <header>
   <h1>عامر كريم <span>— النص والثنائي</span></h1>
-  <p class="sub">اكتب أي كلام، عربي أو إنجليزي أو رموز، وشوف كل حرف بيتحول لثنائي إزاي، وكود يونيكود بتاعه إيه، ونفس الكلام جاهز كنص في عشر لغات برمجة. وفيه الطريق العكسي: من الثنائي للنص.</p>
+  <p class="sub">اكتب أي كلام، عربي أو إنجليزي، وشوف الثنائي بتاعه، وكود يونيكود لكل حرف، ونفس الكلام جاهز كنص في عشر لغات برمجة. والطريق العكسي كمان.</p>
 </header>
 
 <main>
   <section class="card">
     <h2>١. النص إلى ثنائي</h2>
-    <p class="hint">الثنائي هنا هو بايتات الترميز UTF-8، وده اللي بيتخزن فعلاً في الملفات والمواقع. الحرف العربي بياخد بايتين، والحرف الإنجليزي بايت واحد.</p>
+    <p class="hint">الثنائي هنا بايتات UTF-8، وده اللي بيتخزن فعلاً. الحرف العربي بايتين، والإنجليزي بايت.</p>
     <textarea id="text" spellcheck="false">عامر 2026</textarea>
     <div class="stats">
-      <span class="stat">الحروف: <b><span class="ltr" id="charCount">0</span></b></span>
-      <span class="stat">البايتات: <b><span class="ltr" id="byteCount">0</span></b></span>
-      <span class="stat">البتات: <b><span class="ltr" id="bitCount">0</span></b></span>
+      <span><b id="charCount">0</b> حرف</span><span class="sep">·</span>
+      <span><b id="byteCount">0</b> بايت</span><span class="sep">·</span>
+      <span><b id="bitCount">0</b> بت</span>
     </div>
-    <div class="row" style="margin-top:14px"><label for="binOut">الثنائي</label></div>
+    <div class="label">الثنائي</div>
     <pre id="binOut"></pre>
-    <div class="row" style="margin-top:14px"><label for="hexOut">بالهكس</label></div>
+    <div class="label">بالهكس</div>
     <pre id="hexOut"></pre>
-    <div class="row">
+    <div class="row end" style="margin-top:12px">
       <button type="button" id="copyBin">انسخ الثنائي</button>
-      <button type="button" id="copyHex">انسخ الهكس</button>
+      <button type="button" id="copyHex" class="ghost">انسخ الهكس</button>
     </div>
     <div class="msg" id="copyMsg"></div>
   </section>
 
   <section class="card">
     <h2>٢. كل حرف وكود يونيكود بتاعه</h2>
-    <p class="hint">كود يونيكود هو رقم الحرف في الجدول العالمي، والثنائي بتاعه هنا هو رقم الحرف نفسه، مش بايتات الترميز. الفرق بينهم هو أهم حاجة في الدرس.</p>
+    <p class="hint">كود يونيكود هو رقم الحرف نفسه، والثنائي بتاعه رقم الحرف مش بايتات الترميز. الفرق ده أهم حاجة في الدرس.</p>
     <table>
       <thead>
         <tr>
@@ -146,40 +161,40 @@
   </section>
 
   <section class="card">
-    <h2>٣. نفس الكلام جاهز للغات البرمجة</h2>
-    <p class="hint">النص اللي كتبته فوق، متحوّل لنص برمجي سليم: علامات التنصيص والشرطة المائلة بيتعملهم escaping، والحروف اللي مش في جدول الأسكي بتتكتب بأكواد يونيكود بالطريقة اللي كل لغة بتفهمها.</p>
+    <h2>٣. جاهز للغات البرمجة</h2>
+    <p class="hint">نفس النص كنص برمجي سليم: التنصيص والشرطة المائلة متعمولهم escaping، والحروف اللي مش أسكي مكتوبة بالطريقة اللي كل لغة بتفهمها.</p>
     <div class="row">
-      <label for="lang">اللغة</label>
       <select id="lang"></select>
-      <button type="button" id="copyLit">انسخ النص البرمجي</button>
+      <button type="button" id="copyLit" class="ghost">انسخ</button>
     </div>
+    <div class="label">النص البرمجي</div>
     <pre id="litOut"></pre>
     <div class="msg" id="litMsg"></div>
   </section>
 
   <section class="card">
     <h2>٤. من الثنائي إلى النص</h2>
-    <p class="hint">الصق ثنائي، كل بايت ٨ بتات، وفيه مسافات أو من غيرها. أو اكتب أرقام الحروف نفسها زي <span class="ltr">U+0645</span> أو بالعشري.</p>
+    <p class="hint">الصق ثنائي، كل بايت ٨ بتات، بمسافات أو من غيرها. أو اكتب أرقام الحروف زي <span class="ltr">U+0645</span>.</p>
     <div class="row">
-      <label for="mode">نوع المدخل</label>
       <select id="mode">
         <option value="bytes">ثنائي (بايتات ٨ بت)</option>
         <option value="points">أرقام الحروف (U+ أو عشري)</option>
       </select>
     </div>
+    <div class="label">المدخل</div>
     <textarea id="decIn" spellcheck="false" dir="ltr"></textarea>
-    <div class="row"><label for="decOut">الناتج</label></div>
+    <div class="label">الناتج</div>
     <pre id="decOut"></pre>
     <div class="stats">
-      <span class="stat">الحروف: <b><span class="ltr" id="decChars">0</span></b></span>
-      <span class="stat">البايتات: <b><span class="ltr" id="decBytes">0</span></b></span>
+      <span><b id="decChars">0</b> حرف</span><span class="sep">·</span>
+      <span><b id="decBytes">0</b> بايت</span>
     </div>
     <div class="msg" id="decMsg"></div>
   </section>
 </main>
 
 <footer>
-  كل الأرقام على الصفحة بتيجي من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه. مشروع من <b>عامر كريم</b> — <span class="ltr">MIT</span>.
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
 </footer>
 
 <script src="lib.js?v=20261212"></script>
